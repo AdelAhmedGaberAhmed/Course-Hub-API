@@ -21,8 +21,7 @@ CourseHub manages the core data of an online course platform: **students**, **in
 1. Practise **Entity Framework Core** (Code First, Fluent API, relationships, migrations).
 2. Build a clean **3-tier architecture** that follows **separation of concerns**, as a base for learning **API security** step by step.
 
-> [!WARNING]
-> **Security is intentionally left out of this version.** There is no authentication, authorization or rate limiting, and every endpoint is public. Do not deploy it publicly or store real personal data in it. See the [security roadmap](#-roadmap).
+
 
 ## ✨ Features
 
@@ -105,66 +104,8 @@ src/
     ├── Repositories/       (+ Interfaces/)
     └── DependencyInjection.cs
 ```
+  
 
-## 🚀 Getting started
-
-### Prerequisites
-
-- [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- SQL Server (Developer, Express or LocalDB)
-- Visual Studio 2026 or VS Code (optional)
-
-### 1. Clone
-
-```bash
-git clone https://github.com/<your-username>/CourseHub.git
-cd CourseHub
-```
-
-### 2. Configure the connection string
-
-Edit `src/CourseHub.Api/appsettings.json` and set `Server` to the name you use to connect in SSMS. Write each `\` as `\\`.
-
-```json
-"DefaultConnection": "Server=localhost;Database=CourseHubDb;Trusted_Connection=True;TrustServerCertificate=True"
-```
-
-| Your setup | `Server=` value |
-|---|---|
-| Default instance | `localhost` |
-| SQL Server Express | `.\\SQLEXPRESS` |
-| LocalDB | `(localdb)\\MSSQLLocalDB` |
-
-> `TrustServerCertificate=True` is for local development only. If you use a SQL login, keep the password out of Git with [user secrets](https://learn.microsoft.com/aspnet/core/security/app-secrets).
-
-### 3. Create the database
-
-```bash
-dotnet tool install --global dotnet-ef --version "10.*"
-dotnet restore
-dotnet ef migrations add InitialCreate --project src/CourseHub.DataAccess --startup-project src/CourseHub.Api
-dotnet ef database update --project src/CourseHub.DataAccess --startup-project src/CourseHub.Api
-```
-
-In Visual Studio's Package Manager Console:
-
-```powershell
-Add-Migration InitialCreate -Project CourseHub.DataAccess -StartupProject CourseHub.Api
-Update-Database -Project CourseHub.DataAccess -StartupProject CourseHub.Api
-```
-
-### 4. Run
-
-```bash
-dotnet dev-certs https --trust   # first time only
-dotnet run --project src/CourseHub.Api
-```
-
-Open Swagger at **https://localhost:7080/swagger**.
-
-<!-- Add a screenshot of Swagger UI here:
-![Swagger UI](docs/swagger.png)
--->
 
 ## 🔌 API endpoints
 
@@ -239,16 +180,6 @@ Create an instructor first, because every course needs one.
 | `409` | Duplicate value, or the record is still in use |
 | `500` | Unexpected error (logged on the server, details not returned) |
 
-## 🛠️ Troubleshooting
-
-**`A network-related or instance-specific error occurred ... error: 40`**
-The app can't find SQL Server. Copy the server name from SSMS into `Server=` in `appsettings.json`, then make sure the SQL Server service is running (`services.msc`).
-
-**`Cannot open database "CourseHubDb"`**
-The database doesn't exist yet. Run `dotnet ef database update` as shown above.
-
-**`No migrations were found` or `Build failed`**
-Run the `dotnet ef` commands from the repository root, and check that both `--project` and `--startup-project` are set.
 
 ## 🗺️ Roadmap
 
@@ -272,4 +203,4 @@ Still to do:
 ## 👤 Author
 
 **Your Name**
-GitHub: [@your-username](https://github.com/your-username) · LinkedIn: [your-profile](https://www.linkedin.com/in/your-profile)
+GitHub: [@AdelAhmedGaberAhmed]() · LinkedIn: [https://www.linkedin.com/in/adel-ahmed-code/]()
