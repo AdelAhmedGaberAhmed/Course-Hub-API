@@ -1,0 +1,36 @@
+using CourseHub.DataAccess.Context;
+using CourseHub.DataAccess.Entities;
+using CourseHub.DataAccess.Repositories.Interfaces;
+using Microsoft.EntityFrameworkCore;
+
+namespace CourseHub.DataAccess.Repositories;
+
+public class StudentRepository(CourseHubDbContext context) : Repository<Student>(context), IStudentRepository
+{
+    public override async Task<IReadOnlyList<Student>> GetAllAsync(CancellationToken cancellationToken = default)
+        => await Context.Students
+            .AsNoTracking()
+            .Include(s => s.Profile)
+            .OrderBy(s => s.StudentId)
+            .ToListAsync(cancellationToken);
+
+    public override Task<Student?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
+        => Context.Students
+            .Include(s => s.Profile)
+            .FirstOrDefaultAsync(s => s.StudentId == id, cancellationToken);
+
+    public Task<bool> EmailExistsAsync(string email, int? excludingStudentId = null, CancellationToken cancellationToken = default)
+        => Context.Students.AnyAsync(s => s.Email == email && s.StudentId != excludingStudentId, cancellationToken);
+
+    public Task<bool> HasEnrollmentsAsync(int studentId, CancellationToken cancellationToken = default)
+        => Context.Enrollments.AnyAsync(e => e.StudentId == studentId, cancellationToken);
+
+      
+
+    public Task<Student?> GetByEmailAsync(string email,CancellationToken cancellationToken = default)
+    
+    => Context.Students
+      
+        .FirstOrDefaultAsync(s => s.Email == email, cancellationToken);
+
+}
