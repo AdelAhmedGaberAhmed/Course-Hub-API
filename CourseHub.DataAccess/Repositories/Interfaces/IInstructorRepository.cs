@@ -9,4 +9,6 @@ public interface IInstructorRepository : IRepository<Instructor>
     Task<int?> GetManagerIdAsync(int instructorId, CancellationToken cancellationToken = default);
     Task<bool> HasCoursesAsync(int instructorId, CancellationToken cancellationToken = default);
     Task<bool> HasSubordinatesAsync(int instructorId, CancellationToken cancellationToken = default);
+
+
 }

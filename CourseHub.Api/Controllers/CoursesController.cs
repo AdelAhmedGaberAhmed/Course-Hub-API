@@ -1,12 +1,11 @@
 using CourseHub.Business.DTOs;
 using CourseHub.Business.Services.Interfaces;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CourseHub.Api.Controllers;
 
 [ApiController]
-[Authorize]
+
 [Route("api/[controller]")]
 [Produces("application/json")]
 public class CoursesController(ICourseService service) : ControllerBase

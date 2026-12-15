@@ -29,8 +29,7 @@ public class StudentRepository(CourseHubDbContext context) : Repository<Student>
 
     public Task<Student?> GetByEmailAsync(string email,CancellationToken cancellationToken = default)
     
-    => Context.Students
-      
+        => Context.Students
         .FirstOrDefaultAsync(s => s.Email == email, cancellationToken);
 
 }

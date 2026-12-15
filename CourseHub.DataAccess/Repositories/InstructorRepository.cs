@@ -30,4 +30,5 @@ public class InstructorRepository(CourseHubDbContext context) : Repository<Instr
 
     public Task<bool> HasSubordinatesAsync(int instructorId, CancellationToken cancellationToken = default)
         => Context.Instructors.AnyAsync(i => i.ManagerId == instructorId, cancellationToken);
+
 }
