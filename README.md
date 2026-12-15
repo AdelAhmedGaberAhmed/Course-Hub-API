@@ -202,5 +202,5 @@ Still to do:
 
 ## 👤 Author
 
-**Your Name**
+**Adel Ahmed**
 GitHub: [@AdelAhmedGaberAhmed]() · LinkedIn: [https://www.linkedin.com/in/adel-ahmed-code/]()
