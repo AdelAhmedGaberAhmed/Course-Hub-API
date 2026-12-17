@@ -16,6 +16,9 @@ public class InstructorRepository(CourseHubDbContext context) : Repository<Instr
     public Task<bool> ExistsAsync(int instructorId, CancellationToken cancellationToken = default)
         => Context.Instructors.AnyAsync(i => i.InstructorId == instructorId, cancellationToken);
 
+    public Task<Instructor?> GetByEmailAsync(string email, CancellationToken cancellationToken = default)
+        => Context.Instructors.FirstOrDefaultAsync(i => i.Email == email, cancellationToken);
+
     public Task<bool> EmailExistsAsync(string email, int? excludingInstructorId = null, CancellationToken cancellationToken = default)
         => Context.Instructors.AnyAsync(i => i.Email == email && i.InstructorId != excludingInstructorId, cancellationToken);
 

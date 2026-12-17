@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\OLD_LAP\\BasicsAbouHad\\Secure-Your-APIs-JWT-Roles-Policies-in-ASP.NET-Core\\CourseHub\\CourseHub\\src\\CourseHub.Business\\CourseHub.Business.csproj": {}
+    "D:\\OLD_LAP\\BasicsAbouHad\\Secure-Your-APIs-JWT-Roles-Policies-in-ASP.NET-Core\\CourseHubV1.0\\CourseHub\\src\\CourseHub.Business\\CourseHub.Business.csproj": {}
   },
   "projects": {
-    "D:\\OLD_LAP\\BasicsAbouHad\\Secure-Your-APIs-JWT-Roles-Policies-in-ASP.NET-Core\\CourseHub\\CourseHub\\src\\CourseHub.Business\\CourseHub.Business.csproj": {
+    "D:\\OLD_LAP\\BasicsAbouHad\\Secure-Your-APIs-JWT-Roles-Policies-in-ASP.NET-Core\\CourseHubV1.0\\CourseHub\\src\\CourseHub.Business\\CourseHub.Business.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\OLD_LAP\\BasicsAbouHad\\Secure-Your-APIs-JWT-Roles-Policies-in-ASP.NET-Core\\CourseHub\\CourseHub\\src\\CourseHub.Business\\CourseHub.Business.csproj",
+        "projectUniqueName": "D:\\OLD_LAP\\BasicsAbouHad\\Secure-Your-APIs-JWT-Roles-Policies-in-ASP.NET-Core\\CourseHubV1.0\\CourseHub\\src\\CourseHub.Business\\CourseHub.Business.csproj",
         "projectName": "CourseHub.Business",
-        "projectPath": "D:\\OLD_LAP\\BasicsAbouHad\\Secure-Your-APIs-JWT-Roles-Policies-in-ASP.NET-Core\\CourseHub\\CourseHub\\src\\CourseHub.Business\\CourseHub.Business.csproj",
+        "projectPath": "D:\\OLD_LAP\\BasicsAbouHad\\Secure-Your-APIs-JWT-Roles-Policies-in-ASP.NET-Core\\CourseHubV1.0\\CourseHub\\src\\CourseHub.Business\\CourseHub.Business.csproj",
         "packagesPath": "C:\\Users\\LENOVO\\.nuget\\packages\\",
-        "outputPath": "D:\\OLD_LAP\\BasicsAbouHad\\Secure-Your-APIs-JWT-Roles-Policies-in-ASP.NET-Core\\CourseHub\\CourseHub\\src\\CourseHub.Business\\obj\\",
+        "outputPath": "D:\\OLD_LAP\\BasicsAbouHad\\Secure-Your-APIs-JWT-Roles-Policies-in-ASP.NET-Core\\CourseHubV1.0\\CourseHub\\src\\CourseHub.Business\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -33,8 +33,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "D:\\OLD_LAP\\BasicsAbouHad\\Secure-Your-APIs-JWT-Roles-Policies-in-ASP.NET-Core\\CourseHub\\CourseHub\\src\\CourseHub.DataAccess\\CourseHub.DataAccess.csproj": {
-                "projectPath": "D:\\OLD_LAP\\BasicsAbouHad\\Secure-Your-APIs-JWT-Roles-Policies-in-ASP.NET-Core\\CourseHub\\CourseHub\\src\\CourseHub.DataAccess\\CourseHub.DataAccess.csproj"
+              "D:\\OLD_LAP\\BasicsAbouHad\\Secure-Your-APIs-JWT-Roles-Policies-in-ASP.NET-Core\\CourseHubV1.0\\CourseHub\\src\\CourseHub.DataAccess\\CourseHub.DataAccess.csproj": {
+                "projectPath": "D:\\OLD_LAP\\BasicsAbouHad\\Secure-Your-APIs-JWT-Roles-Policies-in-ASP.NET-Core\\CourseHubV1.0\\CourseHub\\src\\CourseHub.DataAccess\\CourseHub.DataAccess.csproj"
               }
             }
           }
@@ -363,14 +363,14 @@
         }
       }
     },
-    "D:\\OLD_LAP\\BasicsAbouHad\\Secure-Your-APIs-JWT-Roles-Policies-in-ASP.NET-Core\\CourseHub\\CourseHub\\src\\CourseHub.DataAccess\\CourseHub.DataAccess.csproj": {
+    "D:\\OLD_LAP\\BasicsAbouHad\\Secure-Your-APIs-JWT-Roles-Policies-in-ASP.NET-Core\\CourseHubV1.0\\CourseHub\\src\\CourseHub.DataAccess\\CourseHub.DataAccess.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\OLD_LAP\\BasicsAbouHad\\Secure-Your-APIs-JWT-Roles-Policies-in-ASP.NET-Core\\CourseHub\\CourseHub\\src\\CourseHub.DataAccess\\CourseHub.DataAccess.csproj",
+        "projectUniqueName": "D:\\OLD_LAP\\BasicsAbouHad\\Secure-Your-APIs-JWT-Roles-Policies-in-ASP.NET-Core\\CourseHubV1.0\\CourseHub\\src\\CourseHub.DataAccess\\CourseHub.DataAccess.csproj",
         "projectName": "CourseHub.DataAccess",
-        "projectPath": "D:\\OLD_LAP\\BasicsAbouHad\\Secure-Your-APIs-JWT-Roles-Policies-in-ASP.NET-Core\\CourseHub\\CourseHub\\src\\CourseHub.DataAccess\\CourseHub.DataAccess.csproj",
+        "projectPath": "D:\\OLD_LAP\\BasicsAbouHad\\Secure-Your-APIs-JWT-Roles-Policies-in-ASP.NET-Core\\CourseHubV1.0\\CourseHub\\src\\CourseHub.DataAccess\\CourseHub.DataAccess.csproj",
         "packagesPath": "C:\\Users\\LENOVO\\.nuget\\packages\\",
-        "outputPath": "D:\\OLD_LAP\\BasicsAbouHad\\Secure-Your-APIs-JWT-Roles-Policies-in-ASP.NET-Core\\CourseHub\\CourseHub\\src\\CourseHub.DataAccess\\obj\\",
+        "outputPath": "D:\\OLD_LAP\\BasicsAbouHad\\Secure-Your-APIs-JWT-Roles-Policies-in-ASP.NET-Core\\CourseHubV1.0\\CourseHub\\src\\CourseHub.DataAccess\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

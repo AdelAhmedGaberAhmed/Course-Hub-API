@@ -32,4 +32,17 @@ public class StudentRepository(CourseHubDbContext context) : Repository<Student>
         => Context.Students
         .FirstOrDefaultAsync(s => s.Email == email, cancellationToken);
 
+    public async Task<IReadOnlyList<Student>?> GetPassedAsync(CancellationToken cancellationToken = default)
+     => await Context.Students
+              .AsNoTracking()
+              .Where(s => s.Grade >=50)
+              .OrderBy(s => s.StudentId).ToListAsync(cancellationToken); 
+
+
+    public async Task<double?> GetAvgAsync(CancellationToken cancellationToken = default)
+        => await Context.Students
+            .AsNoTracking()
+            .Where(s => s.Status == Enums.StudentStatus.Active)
+            .AverageAsync(s => s.Grade, cancellationToken);
+
 }

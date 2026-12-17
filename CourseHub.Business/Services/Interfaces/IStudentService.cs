@@ -1,4 +1,5 @@
 using CourseHub.Business.DTOs;
+using CourseHub.DataAccess.Entities;
 
 namespace CourseHub.Business.Services.Interfaces;
 
@@ -10,8 +11,9 @@ public interface IStudentService
     Task UpdateAsync(int id, UpdateStudentDto dto, CancellationToken cancellationToken = default);
     Task DeleteAsync(int id, CancellationToken cancellationToken = default);
 
-    Task<StudentDto> GetByEmailAsync(string email, CancellationToken cancellationToken = default);
-    
+    Task <IReadOnlyList<StudentDto>?>GetPassedAsync(CancellationToken cancellationToken = default);
+    Task <double?> GetAvgAsync(CancellationToken cancellationToken = default);
+
 }
 
 

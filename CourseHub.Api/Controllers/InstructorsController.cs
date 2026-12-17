@@ -1,28 +1,32 @@
 using CourseHub.Business.DTOs;
 using CourseHub.Business.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using CourseHub.DataAccess.Constant;
 using Microsoft.AspNetCore.Authorization;
 
 
 namespace CourseHub.Api.Controllers;
 
-
+[Authorize]
 [ApiController]
 
 [Route("api/[controller]")]
 [Produces("application/json")]
 public class InstructorsController(IInstructorService service) : ControllerBase
 {
+    [Authorize (Roles = $"{RoleStatus.Admin}")]
     [HttpGet]
     public async Task<ActionResult<IReadOnlyList<InstructorDto>>> GetAll(CancellationToken cancellationToken)
         => Ok(await service.GetAllAsync(cancellationToken));
 
+    [Authorize (Roles = $"{RoleStatus.Admin} , {RoleStatus.Instructor}")]
     [HttpGet("{id:int}")]
     [ProducesResponseType<InstructorDto>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<InstructorDto>> GetById(int id, CancellationToken cancellationToken)
         => Ok(await service.GetByIdAsync(id, cancellationToken));
 
+    [Authorize (Roles = $"{RoleStatus.Admin}, {RoleStatus.Instructor}")]
     [HttpPost]
     [ProducesResponseType<InstructorDto>(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -33,6 +37,7 @@ public class InstructorsController(IInstructorService service) : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = created.InstructorId }, created);
     }
 
+    [Authorize (Roles = $"{RoleStatus.Admin},{RoleStatus.Instructor}")]
     [HttpPut("{id:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -44,6 +49,7 @@ public class InstructorsController(IInstructorService service) : ControllerBase
         return NoContent();
     }
 
+    [Authorize (Roles = $"{RoleStatus.Admin}")]
     [HttpDelete("{id:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]

@@ -14,6 +14,7 @@ public class InstructorConfiguration : IEntityTypeConfiguration<Instructor>
         builder.Property(i => i.FirstName).HasMaxLength(50).IsRequired();
         builder.Property(i => i.LastName).HasMaxLength(50).IsRequired();
         builder.Property(i => i.Email).HasMaxLength(256).IsRequired();
+        builder.Property(i => i.Role).HasMaxLength(50).IsRequired();
         builder.Property(i => i.Salary).HasPrecision(18, 2);
         builder.Property(i => i.PasswordHash).HasMaxLength(256);
 

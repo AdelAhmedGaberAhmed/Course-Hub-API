@@ -2,7 +2,6 @@ using CourseHub.Business.Authentication;
 using CourseHub.Business.Services;
 using CourseHub.Business.Services.Interfaces;
 using CourseHub.DataAccess;
-
 using Microsoft.Extensions.DependencyInjection;
 
 namespace CourseHub.Business;

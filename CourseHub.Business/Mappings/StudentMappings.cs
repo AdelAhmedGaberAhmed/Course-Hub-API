@@ -16,6 +16,7 @@ internal static class StudentMappings
         Status = student.Status,
         Role = student.Role,
         PhoneNumber = student.PhoneNumber,
+        Grade = student.Grade,
         Profile = student.Profile is null ? null : new StudentProfileDto
         {
             Address = student.Profile.Address,
@@ -35,6 +36,7 @@ internal static class StudentMappings
         student.Email = dto.Email.Trim();
         student.PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.PassWordHash.Trim());
         student.DateOfBirth = dto.DateOfBirth;
+        student.Grade = dto.Grade;
         student.PhoneNumber = dto.PhoneNumber;
 
         // An omitted profile leaves the existing one unchanged.

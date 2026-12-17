@@ -4,17 +4,16 @@ using CourseHub.Business;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
-
+using Serilog;
 using System.Text;
-
-
+using System.Security.Claims;
 var builder = WebApplication.CreateBuilder(args);
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
 ?? throw new InvalidOperationException("Connection string 'DefaultConnection' is missing.");
 
 
-
+    
 
 // Register authentication services in the dependency injection container.
 // JwtBearerDefaults.AuthenticationScheme tells ASP.NET Core that
@@ -22,6 +21,11 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
+        // Keep the standard "role" claim emitted in JWT tokens available as the
+        // identity role claim. This prevents authorization from receiving no role
+        // even when the token contains a valid role.
+        options.MapInboundClaims = false;
+
         // TokenValidationParameters define how incoming JWTs will be validated.
         options.TokenValidationParameters = new TokenValidationParameters
         {
@@ -52,9 +56,14 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             // The secret key used to validate the JWT signature.
             // This must be the same key used when generating the token.
             IssuerSigningKey = new SymmetricSecurityKey(
-                Encoding.UTF8.GetBytes("CourseHub-Development-Key-At-Least-32-Bytes!"))
+                Encoding.UTF8.GetBytes("CourseHub-Development-Key-At-Least-32-Bytes!")),
+
+            NameClaimType = ClaimTypes.Email,
+            RoleClaimType = ClaimTypes.Role
         };
     });
+
+builder.Services.AddAuthorization();
 
 
     // Register Swagger generator and customize its behavior.
@@ -124,11 +133,17 @@ builder.Services.AddControllers()
 
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
-builder.Services.AddSwaggerGen();
+
+builder.Host.UseSerilog((context, config) => config
+    .ReadFrom.Configuration(context.Configuration)
+    .WriteTo.Console()
+    .WriteTo.File("logs/coursehub-.log", rollingInterval: RollingInterval.Day));
 
 var app = builder.Build();
 
 app.UseExceptionHandler();
+app.UseAuthentication();
+app.UseAuthorization();
 
 if (app.Environment.IsDevelopment())
 {

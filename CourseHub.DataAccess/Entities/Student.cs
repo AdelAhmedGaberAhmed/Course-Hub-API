@@ -1,4 +1,5 @@
 using CourseHub.DataAccess.Enums;
+using CourseHub.DataAccess.Constant;
 
 namespace CourseHub.DataAccess.Entities;
 
@@ -13,7 +14,9 @@ public class Student
     public StudentStatus Status { get; set; } = StudentStatus.Active;
     public string? PhoneNumber { get; set; }
 
-    public string Role { get; set; } = "Student";
+    public double? Grade { get; set; }
+
+    public  string Role { get; set; } = RoleStatus.Student  ;
 
     public string? PasswordHash { get; set; }
 

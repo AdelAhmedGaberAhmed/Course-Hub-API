@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using CourseHub.DataAccess.Constant;
 
 namespace CourseHub.Business.DTOs;
 
@@ -38,6 +39,9 @@ public record CreateInstructorDto
 
     [Range(1, int.MaxValue)]
     public int? ManagerId { get; init; }
+
+    [MaxLength(50)]
+    public string? Role { get; init; }
 }
 
 public record UpdateInstructorDto : CreateInstructorDto

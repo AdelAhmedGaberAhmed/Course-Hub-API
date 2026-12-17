@@ -1,25 +1,31 @@
 using CourseHub.Business.DTOs;
 using CourseHub.Business.Services.Interfaces;
+using CourseHub.DataAccess.Constant;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CourseHub.Api.Controllers;
-
+[Authorize]
 [ApiController]
 
 [Route("api/[controller]")]
 [Produces("application/json")]
 public class CoursesController(ICourseService service) : ControllerBase
 {
+
+    [AllowAnonymous]
     [HttpGet]
     public async Task<ActionResult<IReadOnlyList<CourseDto>>> GetAll(CancellationToken cancellationToken)
         => Ok(await service.GetAllAsync(cancellationToken));
 
+    [AllowAnonymous]
     [HttpGet("{id:int}")]
     [ProducesResponseType<CourseDto>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<CourseDto>> GetById(int id, CancellationToken cancellationToken)
         => Ok(await service.GetByIdAsync(id, cancellationToken));
 
+    [Authorize (Roles = $"{RoleStatus.Admin}")]
     [HttpPost]
     [ProducesResponseType<CourseDto>(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -30,6 +36,7 @@ public class CoursesController(ICourseService service) : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = created.CourseId }, created);
     }
 
+    [Authorize (Roles = $"{RoleStatus.Admin}")]
     [HttpPut("{id:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -41,6 +48,7 @@ public class CoursesController(ICourseService service) : ControllerBase
         return NoContent();
     }
 
+    [Authorize (Roles = $"{RoleStatus.Admin}")]
     [HttpDelete("{id:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]

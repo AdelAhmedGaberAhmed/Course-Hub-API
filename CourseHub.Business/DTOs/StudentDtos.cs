@@ -15,6 +15,7 @@ public record StudentDto
     public StudentStatus Status { get; init; }
     public string? PhoneNumber { get; init; }
     public string? Role { get; init; }
+    public double? Grade { get; init; }
     public StudentProfileDto? Profile { get; init; }
 }
 
@@ -32,7 +33,9 @@ public record CreateStudentDto
     [Required]
     public string PassWordHash { get; init; } = string.Empty;
 
-        
+    [Required]
+    public double? Grade { get; init; }
+
     public DateOnly? DateOfBirth { get; init; }
 
     [Phone, StringLength(20)]

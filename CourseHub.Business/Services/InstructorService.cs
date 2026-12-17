@@ -1,3 +1,5 @@
+using System.Linq;
+using Azure.Core;
 using CourseHub.Business.DTOs;
 using CourseHub.Business.Exceptions;
 using CourseHub.Business.Mappings;
@@ -15,13 +17,21 @@ public class InstructorService(IInstructorRepository instructors) : IInstructorS
     public async Task<InstructorDto> GetByIdAsync(int id, CancellationToken cancellationToken = default)
         => (await FindAsync(id, cancellationToken)).ToDto();
 
+
+    public async Task<InstructorDto?> GetByEmailAsync(string email, CancellationToken cancellationToken = default)
+    {
+        var instructor = await instructors.GetByEmailAsync(email.Trim(), cancellationToken);
+        return instructor?.ToDto();
+    }
+
+
     public async Task<InstructorDto> CreateAsync(CreateInstructorDto dto, CancellationToken cancellationToken = default)
     {
         await ValidateEmailAsync(dto.Email, null, cancellationToken);
         await ValidateManagerAsync(dto.ManagerId, null, cancellationToken);
 
         var instructor = new Instructor();
-        dto.ApplyTo(instructor);
+        dto.ApplyTo(instructor); 
 
         await instructors.AddAsync(instructor, cancellationToken);
         await instructors.SaveChangesAsync(cancellationToken);

@@ -4,18 +4,30 @@ using CourseHub.Business.Mappings;
 using CourseHub.Business.Services.Interfaces;
 using CourseHub.DataAccess.Entities;
 using CourseHub.DataAccess.Repositories.Interfaces;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 namespace CourseHub.Business.Services;
 
-public class StudentService(IStudentRepository students) : IStudentService
+public class StudentService(IStudentRepository students , ILogger<StudentService> logger) : IStudentService
 {
     public async Task<IReadOnlyList<StudentDto>> GetAllAsync(CancellationToken cancellationToken = default)
-        => (await students.GetAllAsync(cancellationToken)).Select(s => s.ToDto()).ToList();
+        {  
+            logger.LogDebug("Fetching All Students ...");
+        
+            return (await students.GetAllAsync(cancellationToken)).Select(s => s.ToDto()).ToList();
+       }
+
+       public async Task <double?> GetAvgAsync(CancellationToken cancellationToken = default)
+        => await students.GetAvgAsync();
 
   
     public async Task<StudentDto> GetByIdAsync(int id, CancellationToken cancellationToken = default)
-        => (await FindAsync(id, cancellationToken)).ToDto();
-
+    {
+        logger.LogDebug("Fetching Student ID: {StID}",id);
+        
+        return (await FindAsync(id, cancellationToken)).ToDto();
+    }
     public async Task<StudentDto> CreateAsync(CreateStudentDto dto, CancellationToken cancellationToken = default)
     {
         await ValidateAsync(dto, null, cancellationToken);
@@ -25,6 +37,8 @@ public class StudentService(IStudentRepository students) : IStudentService
 
         await students.AddAsync(student, cancellationToken);
         await students.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation("Studnet With ID:{studentID} Created successfully.",student.StudentId);
 
         return student.ToDto();
     }
@@ -64,9 +78,6 @@ public class StudentService(IStudentRepository students) : IStudentService
             throw new ConflictException("Another student already uses this email.");
     }
 
-    public Task<StudentDto> GetByEmailAsync(string email, CancellationToken cancellationToken = default)
-    {
-        throw new NotImplementedException();
-    }
-
+    public async Task<IReadOnlyList<StudentDto>?> GetPassedAsync(CancellationToken cancellationToken)
+    => (await students.GetPassedAsync(cancellationToken))?.Select(s=>s.ToDto()).ToList();
 }
