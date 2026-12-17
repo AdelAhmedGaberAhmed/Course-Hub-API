@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "BF0GsCKCP/E=",
+  "dgSpecHash": "H+4Xoj6D4S8=",
   "success": true,
   "projectFilePath": "D:\\OLD_LAP\\BasicsAbouHad\\Secure-Your-APIs-JWT-Roles-Policies-in-ASP.NET-Core\\CourseHubV1.0\\CourseHub\\src\\CourseHub.Business\\CourseHub.Business.csproj",
   "expectedPackageFiles": [
@@ -8,7 +8,7 @@
     "C:\\Users\\LENOVO\\.nuget\\packages\\azure.identity\\1.17.1\\azure.identity.1.17.1.nupkg.sha512",
     "C:\\Users\\LENOVO\\.nuget\\packages\\bcrypt.net-next\\4.2.0\\bcrypt.net-next.4.2.0.nupkg.sha512",
     "C:\\Users\\LENOVO\\.nuget\\packages\\microsoft.bcl.asyncinterfaces\\8.0.0\\microsoft.bcl.asyncinterfaces.8.0.0.nupkg.sha512",
-    "C:\\Users\\LENOVO\\.nuget\\packages\\microsoft.bcl.cryptography\\10.0.2\\microsoft.bcl.cryptography.10.0.2.nupkg.sha512",
+    "C:\\Users\\LENOVO\\.nuget\\packages\\microsoft.bcl.cryptography\\11.0.0-rc.3.26522.148\\microsoft.bcl.cryptography.11.0.0-rc.3.26522.148.nupkg.sha512",
     "C:\\Users\\LENOVO\\.nuget\\packages\\microsoft.data.sqlclient\\6.1.8\\microsoft.data.sqlclient.6.1.8.nupkg.sha512",
     "C:\\Users\\LENOVO\\.nuget\\packages\\microsoft.data.sqlclient.sni.runtime\\6.0.3\\microsoft.data.sqlclient.sni.runtime.6.0.3.nupkg.sha512",
     "C:\\Users\\LENOVO\\.nuget\\packages\\microsoft.entityframeworkcore\\10.0.16\\microsoft.entityframeworkcore.10.0.16.nupkg.sha512",
@@ -44,18 +44,5 @@
     "C:\\Users\\LENOVO\\.nuget\\packages\\system.security.cryptography.pkcs\\10.0.13\\system.security.cryptography.pkcs.10.0.13.nupkg.sha512",
     "C:\\Users\\LENOVO\\.nuget\\packages\\system.security.cryptography.protecteddata\\9.0.21\\system.security.cryptography.protecteddata.9.0.21.nupkg.sha512"
   ],
-  "logs": [
-    {
-      "code": "NU1903",
-      "level": "Warning",
-      "message": "Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
-      "projectPath": "D:\\OLD_LAP\\BasicsAbouHad\\Secure-Your-APIs-JWT-Roles-Policies-in-ASP.NET-Core\\CourseHubV1.0\\CourseHub\\src\\CourseHub.Business\\CourseHub.Business.csproj",
-      "warningLevel": 1,
-      "filePath": "D:\\OLD_LAP\\BasicsAbouHad\\Secure-Your-APIs-JWT-Roles-Policies-in-ASP.NET-Core\\CourseHubV1.0\\CourseHub\\src\\CourseHub.Business\\CourseHub.Business.csproj",
-      "libraryId": "Microsoft.Bcl.Cryptography",
-      "targetGraphs": [
-        "net10.0"
-      ]
-    }
-  ]
+  "logs": []
 }

@@ -3,6 +3,7 @@ using CourseHub.Business.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using CourseHub.DataAccess.Constant;
+using System.Security.Claims;
 
 
 namespace CourseHub.Api.Controllers;
@@ -31,8 +32,27 @@ public class StudentsController(IStudentService service) : ControllerBase
     [HttpGet("{id:int}")]
     [ProducesResponseType<StudentDto>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<StudentDto>> GetById(int id, CancellationToken cancellationToken)
-        => Ok(await service.GetByIdAsync(id, cancellationToken));
+    {
+            if (id < 1)
+               return BadRequest("Invalid student id.");
+
+            if (User.IsInRole(RoleStatus.Admin))
+            {
+                var adminStudent = await service.GetByIdAsync(id, cancellationToken);
+                return Ok(adminStudent);
+            }
+
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (!int.TryParse(userId, out var authenticatedStudentId) || authenticatedStudentId != id)
+                return Forbid();
+
+            var student = await service.GetByIdAsync(id, cancellationToken);
+
+            return Ok(student);
+
+    }
 
 
     [Authorize(Roles = $"{RoleStatus.Admin} , {RoleStatus.Student}")]
