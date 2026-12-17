@@ -7,6 +7,13 @@ using Microsoft.OpenApi;
 using Serilog;
 using System.Text;
 using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+using CourseHub.Api.Authorization.Handlers;
+using CourseHub.Api.Authorization.Requirements;
+
+
+
+
 var builder = WebApplication.CreateBuilder(args);
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
@@ -62,9 +69,6 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             RoleClaimType = ClaimTypes.Role
         };
     });
-
-builder.Services.AddAuthorization();
-
 
     // Register Swagger generator and customize its behavior.
 builder.Services.AddSwaggerGen(options =>
@@ -133,6 +137,13 @@ builder.Services.AddControllers()
 
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddSingleton<IAuthorizationHandler, OwnerOrAdminAuthorizationHandler>();
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("OwnerOrAdmin", policy =>
+        policy.Requirements.Add(new OwnerOrAdminRequirement()));
+});
 
 builder.Host.UseSerilog((context, config) => config
     .ReadFrom.Configuration(context.Configuration)
@@ -140,6 +151,8 @@ builder.Host.UseSerilog((context, config) => config
     .WriteTo.File("logs/coursehub-.log", rollingInterval: RollingInterval.Day));
 
 var app = builder.Build();
+
+
 
 app.UseExceptionHandler();
 app.UseAuthentication();
