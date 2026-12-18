@@ -19,7 +19,23 @@ public class GlobalExceptionHandler(IProblemDetailsService problemDetails, ILogg
         };
 
         if (status == StatusCodes.Status500InternalServerError)
-            logger.LogError(exception, "Unhandled exception");
+        {
+            logger.LogError(
+                exception,
+                "Unhandled exception while processing {Method} {Path}",
+                httpContext.Request.Method,
+                httpContext.Request.Path);
+        }
+        else
+        {
+            logger.LogWarning(
+                exception,
+                "Request failed with {StatusCode}: {Title} for {Method} {Path}",
+                status,
+                title,
+                httpContext.Request.Method,
+                httpContext.Request.Path);
+        }
 
         httpContext.Response.StatusCode = status;
 

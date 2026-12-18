@@ -1,25 +1,86 @@
 using CourseHub.DataAccess.Context;
 using CourseHub.DataAccess.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace CourseHub.DataAccess.Repositories;
 
-public class Repository<TEntity>(CourseHubDbContext context) : IRepository<TEntity> where TEntity : class
+public class Repository<TEntity>(
+    CourseHubDbContext context,
+    ILogger logger) : IRepository<TEntity> where TEntity : class
 {
     protected CourseHubDbContext Context { get; } = context;
+    protected ILogger Logger { get; } = logger;
 
     public virtual async Task<IReadOnlyList<TEntity>> GetAllAsync(CancellationToken cancellationToken = default)
-        => await Context.Set<TEntity>().AsNoTracking().ToListAsync(cancellationToken);
+    {
+        try
+        {
+            return await Context.Set<TEntity>().AsNoTracking().ToListAsync(cancellationToken);
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception exception)
+        {
+            Logger.LogError(exception, "Failed to query all {EntityType} records", typeof(TEntity).Name);
+            throw;
+        }
+    }
 
     // FindAsync returns a tracked entity, so changes to it are saved by SaveChangesAsync.
     public virtual async Task<TEntity?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
-        => await Context.Set<TEntity>().FindAsync([id], cancellationToken);
+    {
+        try
+        {
+            return await Context.Set<TEntity>().FindAsync([id], cancellationToken);
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception exception)
+        {
+            Logger.LogError(exception, "Failed to query {EntityType} with ID {EntityId}", typeof(TEntity).Name, id);
+            throw;
+        }
+    }
 
     public async Task AddAsync(TEntity entity, CancellationToken cancellationToken = default)
-        => await Context.Set<TEntity>().AddAsync(entity, cancellationToken);
+    {
+        try
+        {
+            await Context.Set<TEntity>().AddAsync(entity, cancellationToken);
+        }
+        catch (Exception exception)
+        {
+            Logger.LogError(exception, "Failed to track a new {EntityType} record", typeof(TEntity).Name);
+            throw;
+        }
+    }
 
     public void Remove(TEntity entity) => Context.Set<TEntity>().Remove(entity);
 
-    public Task SaveChangesAsync(CancellationToken cancellationToken = default)
-        => Context.SaveChangesAsync(cancellationToken);
+    public async Task SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            await Context.SaveChangesAsync(cancellationToken);
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (DbUpdateException exception)
+        {
+            Logger.LogError(exception, "Database update failed for {EntityType}", typeof(TEntity).Name);
+            throw;
+        }
+        catch (Exception exception)
+        {
+            Logger.LogError(exception, "Unexpected database persistence failure for {EntityType}", typeof(TEntity).Name);
+            throw;
+        }
+    }
 }

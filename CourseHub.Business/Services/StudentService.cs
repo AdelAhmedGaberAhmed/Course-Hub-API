@@ -30,39 +30,83 @@ public class StudentService(IStudentRepository students , ILogger<StudentService
     }
     public async Task<StudentDto> CreateAsync(CreateStudentDto dto, CancellationToken cancellationToken = default)
     {
-        await ValidateAsync(dto, null, cancellationToken);
+        try
+        {
+            await ValidateAsync(dto, null, cancellationToken);
 
-        var student = new Student { RegisteredAt = DateTime.UtcNow };
-        dto.ApplyTo(student);
+            var student = new Student { RegisteredAt = DateTime.UtcNow };
+            dto.ApplyTo(student);
 
-        await students.AddAsync(student, cancellationToken);
-        await students.SaveChangesAsync(cancellationToken);
+            await students.AddAsync(student, cancellationToken);
+            await students.SaveChangesAsync(cancellationToken);
 
-        logger.LogInformation("Studnet With ID:{studentID} Created successfully.",student.StudentId);
-
-        return student.ToDto();
+            logger.LogInformation("Student {StudentId} created successfully", student.StudentId);
+            return student.ToDto();
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (ConflictException) { throw; }
+        catch (BusinessRuleException) { throw; }
+        catch (Exception exception)
+        {
+            logger.LogError(exception, "Failed to create student");
+            throw;
+        }
     }
 
     public async Task UpdateAsync(int id, UpdateStudentDto dto, CancellationToken cancellationToken = default)
     {
-        var student = await FindAsync(id, cancellationToken);
-        await ValidateAsync(dto, id, cancellationToken);
+        try
+        {
+            var student = await FindAsync(id, cancellationToken);
+            await ValidateAsync(dto, id, cancellationToken);
 
-        dto.ApplyTo(student);
-        student.Status = dto.Status!.Value;
+            dto.ApplyTo(student);
+            student.Status = dto.Status!.Value;
 
-        await students.SaveChangesAsync(cancellationToken);
+            await students.SaveChangesAsync(cancellationToken);
+            logger.LogInformation("Student {StudentId} updated successfully", id);
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (NotFoundException) { throw; }
+        catch (ConflictException) { throw; }
+        catch (BusinessRuleException) { throw; }
+        catch (Exception exception)
+        {
+            logger.LogError(exception, "Failed to update student {StudentId}", id);
+            throw;
+        }
     }
 
     public async Task DeleteAsync(int id, CancellationToken cancellationToken = default)
     {
-        var student = await FindAsync(id, cancellationToken);
+        try
+        {
+            var student = await FindAsync(id, cancellationToken);
 
-        if (await students.HasEnrollmentsAsync(id, cancellationToken))
-            throw new ConflictException("The student has enrollments and cannot be deleted.");
+            if (await students.HasEnrollmentsAsync(id, cancellationToken))
+                throw new ConflictException("The student has enrollments and cannot be deleted.");
 
-        students.Remove(student);
-        await students.SaveChangesAsync(cancellationToken);
+            students.Remove(student);
+            await students.SaveChangesAsync(cancellationToken);
+            logger.LogInformation("Student {StudentId} deleted successfully", id);
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (NotFoundException) { throw; }
+        catch (ConflictException) { throw; }
+        catch (Exception exception)
+        {
+            logger.LogError(exception, "Failed to delete student {StudentId}", id);
+            throw;
+        }
     }
 
     private async Task<Student> FindAsync(int id, CancellationToken cancellationToken)

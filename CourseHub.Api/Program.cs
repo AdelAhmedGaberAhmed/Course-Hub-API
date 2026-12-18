@@ -155,6 +155,7 @@ var app = builder.Build();
 
 
 app.UseExceptionHandler();
+app.UseSerilogRequestLogging();
 app.UseAuthentication();
 app.UseAuthorization();
 

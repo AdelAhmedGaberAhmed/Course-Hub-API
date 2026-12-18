@@ -6,13 +6,33 @@ using CourseHub.Business.Mappings;
 using CourseHub.Business.Services.Interfaces;
 using CourseHub.DataAccess.Entities;
 using CourseHub.DataAccess.Repositories.Interfaces;
+using Microsoft.Extensions.Logging;
 
 namespace CourseHub.Business.Services;
 
-public class InstructorService(IInstructorRepository instructors) : IInstructorService
+public class InstructorService(
+    IInstructorRepository instructors,
+    ILogger<InstructorService> logger) : IInstructorService
 {
     public async Task<IReadOnlyList<InstructorDto>> GetAllAsync(CancellationToken cancellationToken = default)
-        => (await instructors.GetAllAsync(cancellationToken)).Select(i => i.ToDto()).ToList();
+    {
+        try
+        {
+            logger.LogDebug("Fetching all instructors");
+            var result = (await instructors.GetAllAsync(cancellationToken)).Select(i => i.ToDto()).ToList();
+            logger.LogDebug("Fetched {InstructorCount} instructors", result.Count);
+            return result;
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception exception)
+        {
+            logger.LogError(exception, "Failed to fetch instructors");
+            throw;
+        }
+    }
 
     public async Task<InstructorDto> GetByIdAsync(int id, CancellationToken cancellationToken = default)
         => (await FindAsync(id, cancellationToken)).ToDto();
@@ -27,42 +47,88 @@ public class InstructorService(IInstructorRepository instructors) : IInstructorS
 
     public async Task<InstructorDto> CreateAsync(CreateInstructorDto dto, CancellationToken cancellationToken = default)
     {
-        await ValidateEmailAsync(dto.Email, null, cancellationToken);
-        await ValidateManagerAsync(dto.ManagerId, null, cancellationToken);
+        try
+        {
+            await ValidateEmailAsync(dto.Email, null, cancellationToken);
+            await ValidateManagerAsync(dto.ManagerId, null, cancellationToken);
 
-        var instructor = new Instructor();
-        dto.ApplyTo(instructor); 
+            var instructor = new Instructor();
+            dto.ApplyTo(instructor);
 
-        await instructors.AddAsync(instructor, cancellationToken);
-        await instructors.SaveChangesAsync(cancellationToken);
+            await instructors.AddAsync(instructor, cancellationToken);
+            await instructors.SaveChangesAsync(cancellationToken);
 
-        return instructor.ToDto();
+            logger.LogInformation("Instructor {InstructorId} created successfully", instructor.InstructorId);
+            return instructor.ToDto();
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (ConflictException) { throw; }
+        catch (BusinessRuleException) { throw; }
+        catch (Exception exception)
+        {
+            logger.LogError(exception, "Failed to create instructor");
+            throw;
+        }
     }
 
     public async Task UpdateAsync(int id, UpdateInstructorDto dto, CancellationToken cancellationToken = default)
     {
-        var instructor = await FindAsync(id, cancellationToken);
-        await ValidateEmailAsync(dto.Email, id, cancellationToken);
-        await ValidateManagerAsync(dto.ManagerId, id, cancellationToken);
+        try
+        {
+            var instructor = await FindAsync(id, cancellationToken);
+            await ValidateEmailAsync(dto.Email, id, cancellationToken);
+            await ValidateManagerAsync(dto.ManagerId, id, cancellationToken);
 
-        dto.ApplyTo(instructor);
-        instructor.IsActive = dto.IsActive!.Value;
+            dto.ApplyTo(instructor);
+            instructor.IsActive = dto.IsActive!.Value;
 
-        await instructors.SaveChangesAsync(cancellationToken);
+            await instructors.SaveChangesAsync(cancellationToken);
+            logger.LogInformation("Instructor {InstructorId} updated successfully", id);
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (NotFoundException) { throw; }
+        catch (ConflictException) { throw; }
+        catch (BusinessRuleException) { throw; }
+        catch (Exception exception)
+        {
+            logger.LogError(exception, "Failed to update instructor {InstructorId}", id);
+            throw;
+        }
     }
 
     public async Task DeleteAsync(int id, CancellationToken cancellationToken = default)
     {
-        var instructor = await FindAsync(id, cancellationToken);
+        try
+        {
+            var instructor = await FindAsync(id, cancellationToken);
 
-        if (await instructors.HasCoursesAsync(id, cancellationToken))
-            throw new ConflictException("The instructor still has courses. Reassign or delete them first.");
+            if (await instructors.HasCoursesAsync(id, cancellationToken))
+                throw new ConflictException("The instructor still has courses. Reassign or delete them first.");
 
-        if (await instructors.HasSubordinatesAsync(id, cancellationToken))
-            throw new ConflictException("The instructor manages other instructors. Reassign them first.");
+            if (await instructors.HasSubordinatesAsync(id, cancellationToken))
+                throw new ConflictException("The instructor manages other instructors. Reassign them first.");
 
-        instructors.Remove(instructor);
-        await instructors.SaveChangesAsync(cancellationToken);
+            instructors.Remove(instructor);
+            await instructors.SaveChangesAsync(cancellationToken);
+            logger.LogInformation("Instructor {InstructorId} deleted successfully", id);
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (NotFoundException) { throw; }
+        catch (ConflictException) { throw; }
+        catch (Exception exception)
+        {
+            logger.LogError(exception, "Failed to delete instructor {InstructorId}", id);
+            throw;
+        }
     }
 
     private async Task<Instructor> FindAsync(int id, CancellationToken cancellationToken)

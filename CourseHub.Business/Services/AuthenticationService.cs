@@ -4,32 +4,64 @@ using System.Security.Claims;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Text;
+using Microsoft.Extensions.Logging;
 
 
 namespace CourseHub.Business.Authentication;
 
 public class AuthenticationService(
     IStudentRepository studentRepository,
-    IInstructorRepository instructorRepository) : IAuthenticationService
+    IInstructorRepository instructorRepository,
+    ILogger<AuthenticationService> logger) : IAuthenticationService
 {
     public async Task<string?> LoginAsync(LoginRequest request, CancellationToken cancellationToken = default)
     {
-        if (string.IsNullOrWhiteSpace(request.Email) || string.IsNullOrEmpty(request.Password))
-            return null;
-
-        var instructor = await instructorRepository.GetByEmailAsync(request.Email.Trim(), cancellationToken);
-        if (instructor is not null)
+        try
         {
-            var instructorToken = CreateToken(request.Password,instructor.PasswordHash, instructor.InstructorId,instructor.Email,instructor.Role);
+            if (string.IsNullOrWhiteSpace(request.Email) || string.IsNullOrEmpty(request.Password))
+            {
+                logger.LogWarning("Login rejected because the request was missing required credentials");
+                return null;
+            }
 
-            if (instructorToken is not null)
-                return instructorToken;
+            var instructor = await instructorRepository.GetByEmailAsync(request.Email.Trim(), cancellationToken);
+            if (instructor is not null)
+            {
+                var instructorToken = CreateToken(request.Password, instructor.PasswordHash, instructor.InstructorId, instructor.Email, instructor.Role);
+
+                if (instructorToken is not null)
+                {
+                    logger.LogInformation("Instructor login succeeded");
+                    return instructorToken;
+                }
+            }
+
+            var student = await studentRepository.GetByEmailAsync(request.Email.Trim(), cancellationToken);
+            if (student is null)
+            {
+                logger.LogWarning("Login rejected for unknown or invalid credentials");
+                return null;
+            }
+
+            var studentToken = CreateToken(request.Password, student.PasswordHash, student.StudentId, student.Email, student.Role);
+            if (studentToken is null)
+            {
+                logger.LogWarning("Login rejected for unknown or invalid credentials");
+                return null;
+            }
+
+            logger.LogInformation("Student login succeeded");
+            return studentToken;
         }
-
-        var student = await studentRepository.GetByEmailAsync(request.Email.Trim(), cancellationToken);
-        return student is null
-            ? null
-            : CreateToken(request.Password, student.PasswordHash, student.StudentId, student.Email, student.Role);
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception exception)
+        {
+            logger.LogError(exception, "Unexpected failure while processing login");
+            throw;
+        }
     }
 
     private static string? CreateToken(string password, string? passwordHash, int id, string email, string? role)

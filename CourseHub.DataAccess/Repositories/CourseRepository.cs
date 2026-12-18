@@ -2,10 +2,13 @@ using CourseHub.DataAccess.Context;
 using CourseHub.DataAccess.Entities;
 using CourseHub.DataAccess.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace CourseHub.DataAccess.Repositories;
 
-public class CourseRepository(CourseHubDbContext context) : Repository<Course>(context), ICourseRepository
+public class CourseRepository(
+    CourseHubDbContext context,
+    ILogger<CourseRepository> logger) : Repository<Course>(context, logger), ICourseRepository
 {
     public override async Task<IReadOnlyList<Course>> GetAllAsync(CancellationToken cancellationToken = default)
         => await Context.Courses
