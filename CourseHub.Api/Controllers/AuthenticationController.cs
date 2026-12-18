@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using CourseHub.Business.Services.Interfaces;
-using CourseHub.Business.DTOs;
+using CourseHub.Business.DTOs.Authentication;
 
 namespace CourseHub.Api.Controllers
 {
@@ -20,13 +20,16 @@ namespace CourseHub.Api.Controllers
             if (request is null)
                 return BadRequest("The login request body is required.");
 
-                var token = await authenticationService.LoginAsync(request,cancellationToken);
+            var token = await authenticationService.LoginAsync(request,cancellationToken);
 
             if (token is null)
                 return Unauthorized("Invalid credentials");
 
             return Ok(new LoginResponse { Token = token });
-            }
+        }
+
+
+        
 
 
     }

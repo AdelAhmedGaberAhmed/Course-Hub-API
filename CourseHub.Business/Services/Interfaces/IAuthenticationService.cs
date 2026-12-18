@@ -1,4 +1,4 @@
-using CourseHub.Business.DTOs;
+using CourseHub.Business.DTOs.Authentication;
 
 namespace CourseHub.Business.Services.Interfaces;
 

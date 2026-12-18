@@ -4,6 +4,7 @@ using System.Security.Claims;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Text;
+using CourseHub.Business.DTOs.Authentication;
 using Microsoft.Extensions.Logging;
 
 

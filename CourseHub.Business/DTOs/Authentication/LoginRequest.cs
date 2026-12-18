@@ -1,4 +1,4 @@
-﻿namespace CourseHub.Business;
+﻿namespace CourseHub.Business.DTOs.Authentication;
 
 public sealed class LoginRequest
 {
