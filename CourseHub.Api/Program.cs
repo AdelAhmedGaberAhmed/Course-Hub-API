@@ -28,6 +28,13 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
+        var jwtIssuer = builder.Configuration["Jwt:Issuer"]
+            ?? throw new InvalidOperationException("Jwt:Issuer is missing.");
+        var jwtAudience = builder.Configuration["Jwt:Audience"]
+            ?? throw new InvalidOperationException("Jwt:Audience is missing.");
+        var jwtKey = builder.Configuration["Jwt:Key"]
+            ?? throw new InvalidOperationException("Jwt:Key is missing.");
+
         // Keep the standard "role" claim emitted in JWT tokens available as the
         // identity role claim. This prevents authorization from receiving no role
         // even when the token contains a valid role.
@@ -53,17 +60,17 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 
             // The expected issuer value (must match the issuer used when creating the JWT).
-            ValidIssuer = "CourseHub.Api",
+            ValidIssuer = jwtIssuer,
 
 
             // The expected audience value (must match the audience used when creating the JWT).
-            ValidAudience = "CourseHub.Client",
+            ValidAudience = jwtAudience,
 
 
             // The secret key used to validate the JWT signature.
             // This must be the same key used when generating the token.
             IssuerSigningKey = new SymmetricSecurityKey(
-                Encoding.UTF8.GetBytes("CourseHub-Development-Key-At-Least-32-Bytes!")),
+                Encoding.UTF8.GetBytes(jwtKey)),
 
             NameClaimType = ClaimTypes.Email,
             RoleClaimType = ClaimTypes.Role

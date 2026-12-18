@@ -10,6 +10,7 @@ public class CourseHubDbContext(DbContextOptions<CourseHubDbContext> options) : 
     public DbSet<Instructor> Instructors => Set<Instructor>();
     public DbSet<Course> Courses => Set<Course>();
     public DbSet<Enrollment> Enrollments => Set<Enrollment>();
+    public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

@@ -37,4 +37,17 @@ internal static class InstructorMappings
             instructor.Role = RoleStatus.Instructor;
         }
     }
+
+    public static void ApplyTo(this UpdateInstructorDto dto, Instructor instructor)
+    {
+        instructor.FirstName = dto.FirstName.Trim();
+        instructor.LastName = dto.LastName.Trim();
+        instructor.Email = dto.Email.Trim();
+        instructor.HireDate = dto.HireDate!.Value;
+        instructor.Salary = dto.Salary!.Value;
+        instructor.ManagerId = dto.ManagerId;
+
+        if (!string.IsNullOrWhiteSpace(dto.Role))
+            instructor.Role = dto.Role.Trim();
+    }
 }

@@ -44,8 +44,29 @@ public record CreateInstructorDto
     public string? Role { get; init; }
 }
 
-public record UpdateInstructorDto : CreateInstructorDto
+public record UpdateInstructorDto
 {
+    [Required, StringLength(50)]
+    public string FirstName { get; init; } = string.Empty;
+
+    [Required, StringLength(50)]
+    public string LastName { get; init; } = string.Empty;
+
+    [Required, EmailAddress, StringLength(256)]
+    public string Email { get; init; } = string.Empty;
+
+    [Required]
+    public DateOnly? HireDate { get; init; }
+
+    [Required, Range(0d, 10_000_000d)]
+    public decimal? Salary { get; init; }
+
+    [Range(1, int.MaxValue)]
+    public int? ManagerId { get; init; }
+
+    [MaxLength(50)]
+    public string? Role { get; init; }
+
     [Required]
     public bool? IsActive { get; init; }
 }

@@ -18,8 +18,8 @@ public class StudentService(IStudentRepository students , ILogger<StudentService
             return (await students.GetAllAsync(cancellationToken)).Select(s => s.ToDto()).ToList();
        }
 
-       public async Task <double?> GetAvgAsync(CancellationToken cancellationToken = default)
-        => await students.GetAvgAsync();
+       public async Task<double?> GetAvgAsync(CancellationToken cancellationToken = default)
+        => await students.GetAvgAsync(cancellationToken);
 
   
     public async Task<StudentDto> GetByIdAsync(int id, CancellationToken cancellationToken = default)
@@ -114,6 +114,15 @@ public class StudentService(IStudentRepository students , ILogger<StudentService
            ?? throw new NotFoundException($"Student {id} was not found.");
 
     private async Task ValidateAsync(CreateStudentDto dto, int? studentId, CancellationToken cancellationToken)
+    {
+        if (dto.DateOfBirth >= DateOnly.FromDateTime(DateTime.UtcNow))
+            throw new BusinessRuleException("Date of birth must be in the past.");
+
+        if (await students.EmailExistsAsync(dto.Email.Trim(), studentId, cancellationToken))
+            throw new ConflictException("Another student already uses this email.");
+    }
+
+    private async Task ValidateAsync(UpdateStudentDto dto, int? studentId, CancellationToken cancellationToken)
     {
         if (dto.DateOfBirth >= DateOnly.FromDateTime(DateTime.UtcNow))
             throw new BusinessRuleException("Date of birth must be in the past.");

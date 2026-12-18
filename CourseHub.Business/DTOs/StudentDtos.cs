@@ -44,8 +44,27 @@ public record CreateStudentDto
     public StudentProfileDto? Profile { get; init; }
 }
 
-public record UpdateStudentDto : CreateStudentDto
+public record UpdateStudentDto
 {
+    [Required, StringLength(50)]
+    public string FirstName { get; init; } = string.Empty;
+
+    [Required, StringLength(50)]
+    public string LastName { get; init; } = string.Empty;
+
+    [Required, EmailAddress, StringLength(256)]
+    public string Email { get; init; } = string.Empty;
+
+    [Required]
+    public double? Grade { get; init; }
+
+    public DateOnly? DateOfBirth { get; init; }
+
+    [Phone, StringLength(20)]
+    public string? PhoneNumber { get; init; }
+
+    public StudentProfileDto? Profile { get; init; }
+
     [Required]
     public StudentStatus? Status { get; init; }
 }

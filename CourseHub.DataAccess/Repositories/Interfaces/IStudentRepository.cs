@@ -11,5 +11,5 @@ public interface IStudentRepository : IRepository<Student>
 
     Task<IReadOnlyList<Student>?> GetPassedAsync(CancellationToken cancellationToken = default);
     
-    Task <double?> GetAvgAsync(CancellationToken cancellationToken = default);
+    Task<double?> GetAvgAsync(CancellationToken cancellationToken = default);
 }

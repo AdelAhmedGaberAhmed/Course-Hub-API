@@ -13,24 +13,47 @@ namespace CourseHub.Api.Controllers
 
    {
         [HttpPost("login")]
-        [ProducesResponseType(typeof(LoginResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(TokenResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        public async Task<ActionResult<LoginResponse>> LoginAsync([FromBody] LoginRequest? request, CancellationToken cancellationToken)
+        public async Task<ActionResult<TokenResponse>> LoginAsync([FromBody] LoginRequest? request, CancellationToken cancellationToken)
         {
             if (request is null)
                 return BadRequest("The login request body is required.");
 
-            var token = await authenticationService.LoginAsync(request,cancellationToken);
+            var result = await authenticationService.LoginAsync(request,cancellationToken);
 
-            if (token is null)
+            if (result is null)
                 return Unauthorized("Invalid credentials");
 
-            return Ok(new LoginResponse { Token = token });
+            return Ok(result);
         }
-
-
         
 
+
+          [HttpPost("refresh")]
+          [ProducesResponseType(typeof(TokenResponse), StatusCodes.Status200OK)]
+          [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+          public async Task<ActionResult<TokenResponse>> Refresh(RefreshRequest request,CancellationToken cancellationToken)
+            {
+                var result = await authenticationService.RefreshAsync(request, cancellationToken);
+
+                if (result is null)
+                    return Unauthorized();
+
+                return Ok(result);
+            }
+
+            [HttpPost("logout")]
+            [ProducesResponseType(StatusCodes.Status200OK)]
+            [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+            public async Task<IActionResult> Logout(LogoutRequest request,CancellationToken cancellationToken)
+            {
+                var loggedOut = await authenticationService.LogoutAsync(request, cancellationToken);
+                if (!loggedOut)
+                    return Unauthorized();
+
+                return Ok(new { Message = "Logged out successfully." });
+            }
 
     }
 }

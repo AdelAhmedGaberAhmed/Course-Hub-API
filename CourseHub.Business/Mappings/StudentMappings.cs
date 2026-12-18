@@ -49,4 +49,23 @@ internal static class StudentMappings
         student.Profile.Bio = dto.Profile.Bio;
         student.Profile.LinkedInUrl = dto.Profile.LinkedInUrl;
     }
+
+    public static void ApplyTo(this UpdateStudentDto dto, Student student)
+    {
+        student.FirstName = dto.FirstName.Trim();
+        student.LastName = dto.LastName.Trim();
+        student.Email = dto.Email.Trim();
+        student.DateOfBirth = dto.DateOfBirth;
+        student.Grade = dto.Grade;
+        student.PhoneNumber = dto.PhoneNumber;
+
+        if (dto.Profile is null) return;
+
+        student.Profile ??= new StudentProfile();
+        student.Profile.Address = dto.Profile.Address;
+        student.Profile.City = dto.Profile.City;
+        student.Profile.Country = dto.Profile.Country;
+        student.Profile.Bio = dto.Profile.Bio;
+        student.Profile.LinkedInUrl = dto.Profile.LinkedInUrl;
+    }
 }

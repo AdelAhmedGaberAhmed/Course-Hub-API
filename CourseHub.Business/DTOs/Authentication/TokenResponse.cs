@@ -1,8 +1,3 @@
-using System;
-
 namespace CourseHub.Business.DTOs.Authentication;
 
-public class TokenResponse
-{
-
-}
+public sealed record TokenResponse(string AccessToken, string RefreshToken);

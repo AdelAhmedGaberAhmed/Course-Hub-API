@@ -1,8 +1,9 @@
-using System;
+using System.ComponentModel.DataAnnotations;
 
 namespace CourseHub.Business.DTOs.Authentication;
 
-public class LogoutRequest
+public sealed record LogoutRequest
 {
-
+    [Required]
+    public required string RefreshToken { get; init; }
 }
