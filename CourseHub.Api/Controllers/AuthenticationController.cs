@@ -2,7 +2,9 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using CourseHub.Business.Services.Interfaces;
+using Microsoft.AspNetCore.RateLimiting;
 using CourseHub.Business.DTOs.Authentication;
+using Microsoft.AspNetCore.Authorization;
 
 namespace CourseHub.Api.Controllers
 {
@@ -13,6 +15,7 @@ namespace CourseHub.Api.Controllers
 
    {
         [HttpPost("login")]
+        [EnableRateLimiting("AuthLimiter")]
         [ProducesResponseType(typeof(TokenResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult<TokenResponse>> LoginAsync([FromBody] LoginRequest? request, CancellationToken cancellationToken)
@@ -31,6 +34,7 @@ namespace CourseHub.Api.Controllers
 
 
           [HttpPost("refresh")]
+          [EnableRateLimiting("AuthLimiter")]
           [ProducesResponseType(typeof(TokenResponse), StatusCodes.Status200OK)]
           [ProducesResponseType(StatusCodes.Status401Unauthorized)]
           public async Task<ActionResult<TokenResponse>> Refresh(RefreshRequest request,CancellationToken cancellationToken)
