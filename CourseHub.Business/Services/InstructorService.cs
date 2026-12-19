@@ -6,6 +6,7 @@ using CourseHub.Business.Mappings;
 using CourseHub.Business.Services.Interfaces;
 using CourseHub.DataAccess.Entities;
 using CourseHub.DataAccess.Repositories.Interfaces;
+using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.Extensions.Logging;
 
 namespace CourseHub.Business.Services;
@@ -14,12 +15,12 @@ public class InstructorService(
     IInstructorRepository instructors,
     ILogger<InstructorService> logger) : IInstructorService
 {
-    public async Task<IReadOnlyList<InstructorDto>> GetAllAsync(CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<InstructorDto>> GetAllAsync(short PageNumber = 1 ,short PageSize=10, CancellationToken cancellationToken = default)
     {
         try
         {
             logger.LogDebug("Fetching all instructors");
-            var result = (await instructors.GetAllAsync(cancellationToken)).Select(i => i.ToDto()).ToList();
+            var result = (await instructors.GetAllAsync(PageNumber,PageSize,cancellationToken)).Select(i => i.ToDto()).ToList();
             logger.LogDebug("Fetched {InstructorCount} instructors", result.Count);
             return result;
         }

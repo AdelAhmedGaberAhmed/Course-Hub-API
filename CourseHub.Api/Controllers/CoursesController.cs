@@ -15,8 +15,8 @@ public class CoursesController(ICourseService service) : ControllerBase
 
     [AllowAnonymous]
     [HttpGet]
-    public async Task<ActionResult<IReadOnlyList<CourseDto>>> GetAll(CancellationToken cancellationToken)
-        => Ok(await service.GetAllAsync(cancellationToken));
+    public async Task<ActionResult<IReadOnlyList<CourseDto>>> GetAll(short PageNumber ,short PageSize,CancellationToken cancellationToken)
+        => Ok(await service.GetAllAsync(PageNumber,PageSize,cancellationToken));
 
     [AllowAnonymous]
     [HttpGet("{id:int}")]

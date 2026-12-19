@@ -11,11 +11,12 @@ namespace CourseHub.Business.Services;
 
 public class StudentService(IStudentRepository students , ILogger<StudentService> logger) : IStudentService
 {
-    public async Task<IReadOnlyList<StudentDto>> GetAllAsync(CancellationToken cancellationToken = default)
-        {  
+
+    public async Task<IReadOnlyList<StudentDto>> GetAllAsync(short PageNumber , short PageSize ,CancellationToken cancellationToken = default)
+       {  
             logger.LogDebug("Fetching All Students ...");
         
-            return (await students.GetAllAsync(cancellationToken)).Select(s => s.ToDto()).ToList();
+            return (await students.GetAllAsync(PageNumber , PageSize , cancellationToken)).Select(s => s.ToDto()).ToList();
        }
 
        public async Task<double?> GetAvgAsync(CancellationToken cancellationToken = default)

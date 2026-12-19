@@ -10,9 +10,11 @@ public class InstructorRepository(
     CourseHubDbContext context,
     ILogger<InstructorRepository> logger) : Repository<Instructor>(context, logger), IInstructorRepository
 {
-    public override async Task<IReadOnlyList<Instructor>> GetAllAsync(CancellationToken cancellationToken = default)
+    public override async Task<IReadOnlyList<Instructor>> GetAllAsync(short PageNumber , short PageSize , CancellationToken cancellationToken = default)
         => await Context.Instructors
             .AsNoTracking()
+            .Skip((PageNumber-1)*PageSize)
+            .Take(PageSize)
             .OrderBy(i => i.InstructorId)
             .ToListAsync(cancellationToken);
 

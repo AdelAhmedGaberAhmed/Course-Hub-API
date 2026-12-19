@@ -15,8 +15,8 @@ public class StudentsController(IStudentService service) : ControllerBase
     [Authorize(Roles = RoleStatus.Admin)]
     [HttpGet]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<ActionResult<IReadOnlyList<StudentDto>>> GetAll(CancellationToken cancellationToken)
-        => Ok(await service.GetAllAsync(cancellationToken));
+    public async Task<ActionResult<IReadOnlyList<StudentDto>>> GetAll(short PageNumber , short PageSize,CancellationToken cancellationToken)
+        => Ok(await service.GetAllAsync(PageNumber , PageSize,cancellationToken));
 
     [AllowAnonymous]
     [HttpGet("Passed")]
@@ -73,10 +73,7 @@ public class StudentsController(IStudentService service) : ControllerBase
         if (id < 1)
             return BadRequest("Invalid student id.");
 
-        var authResult = await authorizationService.AuthorizeAsync(
-            User,
-            id,
-            "OwnerOrAdmin");
+        var authResult = await authorizationService.AuthorizeAsync(User, id,"OwnerOrAdmin");
 
         if (!authResult.Succeeded)
             return Forbid();

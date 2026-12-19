@@ -16,8 +16,8 @@ public class InstructorsController(IInstructorService service) : ControllerBase
 {
     [Authorize(Roles = RoleStatus.Admin)]
     [HttpGet]
-    public async Task<ActionResult<IReadOnlyList<InstructorDto>>> GetAll(CancellationToken cancellationToken)
-        => Ok(await service.GetAllAsync(cancellationToken));
+    public async Task<ActionResult<IReadOnlyList<InstructorDto>>> GetAll(short PageNumber,short PageSize,CancellationToken cancellationToken)
+        => Ok(await service.GetAllAsync(PageNumber,PageSize,cancellationToken));
 
     [Authorize(Roles = $"{RoleStatus.Admin},{RoleStatus.Instructor}")]
     [HttpGet("{id:int}")]

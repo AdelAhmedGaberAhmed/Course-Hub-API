@@ -14,12 +14,12 @@ public class CourseService(
     IInstructorRepository instructors,
     ILogger<CourseService> logger) : ICourseService
 {
-    public async Task<IReadOnlyList<CourseDto>> GetAllAsync(CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<CourseDto>> GetAllAsync(short PageNumber , short PageSize,CancellationToken cancellationToken = default)
     {
         try
         {
             logger.LogDebug("Fetching all courses");
-            var result = (await courses.GetAllAsync(cancellationToken)).Select(c => c.ToDto()).ToList();
+            var result = (await courses.GetAllAsync(PageNumber,PageSize,cancellationToken)).Select(c => c.ToDto()).ToList();
             logger.LogDebug("Fetched {CourseCount} courses", result.Count);
             return result;
         }

@@ -12,11 +12,11 @@ public class Repository<TEntity>(
     protected CourseHubDbContext Context { get; } = context;
     protected ILogger Logger { get; } = logger;
 
-    public virtual async Task<IReadOnlyList<TEntity>> GetAllAsync(CancellationToken cancellationToken = default)
+    public virtual async Task<IReadOnlyList<TEntity>> GetAllAsync(short PageNumber = 1, short PageSize =10 ,CancellationToken cancellationToken = default)
     {
         try
         {
-            return await Context.Set<TEntity>().AsNoTracking().ToListAsync(cancellationToken);
+            return await Context.Set<TEntity>().AsNoTracking().Skip((PageNumber-1)*PageSize).Take(PageSize).ToListAsync(cancellationToken);
         }
         catch (OperationCanceledException)
         {

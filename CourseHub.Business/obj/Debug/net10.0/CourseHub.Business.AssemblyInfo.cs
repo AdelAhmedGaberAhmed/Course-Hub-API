@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CourseHub.Business")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bb32752335dc0a2aa61978f0a055f8ebf6475d77")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0756b52b0f4f9ee27b200dbfd862cb2d3a627671")]
 [assembly: System.Reflection.AssemblyProductAttribute("CourseHub.Business")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CourseHub.Business")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
